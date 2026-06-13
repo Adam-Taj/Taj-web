@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Taj - A tribute to the enduring legacy and monumental achievements of the Taj family: Hassan, Muhammad, Ibrahim, Mustafa, and Jamila.">
+    <title>Taj | The Chronicles of Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --gold-light: #e2c999;
+            --dark: #0a0b0d;
+            --dark-soft: #14161a;
+            --text: #e0e0e0;
+            --text-muted: #949494;
+            --white: #ffffff;
+            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 11, 13, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 4rem;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.3em;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(10, 11, 13, 0.7), rgba(10, 11, 13, 0.7)), 
+                        url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&q=80&w=2000') center/cover;
+            overflow: hidden;
+        }
+
+        .hero-title-wrap {
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            color: var(--gold);
+            margin-bottom: 1rem;
+            line-height: 1;
+            animation: fadeInDown 1.5s ease forwards;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            letter-spacing: 0.8em;
+            text-transform: uppercase;
+            color: var(--white);
+            animation: fadeInUp 1.5s ease 0.5s both;
+        }
+
+        /* Section Layouts */
+        .member-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 10vh 10%;
+            position: relative;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .member-section:nth-child(even) .member-grid {
+            direction: rtl;
+        }
+
+        .member-section:nth-child(even) .member-content {
+            direction: ltr;
+        }
+
+        /* Image Display */
+        .image-box {
+            position: relative;
+            transition: var(--transition);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 750px;
+            object-fit: cover;
+            filter: grayscale(20%) sepia(10%);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            display: block;
+        }
+
+        .image-label {
+            position: absolute;
+            top: 2rem;
+            left: -2.5rem;
+            background: var(--gold);
+            padding: 1.5rem 3rem;
+            color: var(--dark);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            transform: rotate(-90deg) translateX(-100%);
+            transform-origin: left top;
+            letter-spacing: 0.2rem;
+            z-index: 5;
+        }
+
+        /* Content Styling */
+        .member-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5vw, 6rem);
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--gold);
+            margin-bottom: 2.5rem;
+            display: block;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border-left: 2px solid var(--gold);
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .achievement-card p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .stat-group {
+            display: flex;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-val {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-soft);
+            padding: 10rem 5% 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            letter-spacing: 0.6em;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .footer-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 3rem auto;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-box.active {
+            transform: scale(1.02);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1100px) {
+            .member-grid {
+                grid-template-columns: 1fr;
+                gap: 5rem;
+            }
+            .member-section:nth-child(even) .member-grid {
+                direction: ltr;
+            }
+            nav {
+                padding: 1.5rem 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .image-box img {
+                height: 500px;
+            }
+            .image-label {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+            .stat-group {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">TAJ</a>
+        <div class="nav-links">
+            <a href="#hassan">Hassan</a>
+            <a href="#muhammad">Muhammad</a>
+            <a href="#ibrahim">Ibrahim</a>
+            <a href="#mustafa">Mustafa</a>
+            <a href="#jamila">Jamila</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-title-wrap">
+            <p>A Dynasty of Distinction</p>
+            <h1>TAJ</h1>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HASSAN -->
+    <section id="hassan" class="member-section">
+        <div class="member-grid">
+            <div class="image-box reveal">
+                <span class="image-label">FOUNDER</span>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Hassan Taj">
+            </div>
+            <div class="member-content reveal">
+                <span class="subtitle">The Visionary Patriarch</span>
+                <h2>Hassan Taj</h2>
+                <div class="achievement-card">
+                    <p>Hassan founded the Taj legacy with a single textile factory and an unwavering commitment to quality. Under his guidance, the family expanded into shipping and international finance.</p>
+                    <p>His philosophy, "Integrity over Interests," remains the North Star of the family's global operations.</p>
+                    <div class="stat-group">
+                        <div class="stat">
+                            <span class="stat-val">1972</span>
+                            <span class="stat-label">Dynasty Founded</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-val">14</span>
+                            <span class="stat-label">Global Offices</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MUHAMMAD -->
+    <section id="muhammad" class="member-section">
+        <div class="member-grid">
+            <div class="image-box reveal">
+                <span class="image-label">TITAN</span>
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800&auto=format&fit=crop" alt="Muhammad Taj">
+            </div>
+            <div class="member-content reveal">
+                <span class="subtitle">The Global Strategist</span>
+                <h2>Muhammad Taj</h2>
+                <div class="achievement-card">
+                    <p>Muhammad spearheaded the Taj Group's expansion into the tech and renewable energy sectors. His keen investment sense tripled the family’s assets within a single decade.</p>
+                    <p>Awarded "Diplomat of Commerce" for his role in establishing sustainable trade routes across the Middle East and Europe.</p>
+                    <div class="stat-group">
+                        <div class="stat">
+                            <span class="stat-val">320%</span>
+                            <span class="stat-label">Asset Growth</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-val">5</span>
+                            <span class="stat-label">Fortune 500 Boards</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: IBRAHIM -->
+    <section id="ibrahim" class="member-section">
+        <div class="member-grid">
+            <div class="image-box reveal">
+                <span class="image-label">AUTHOR</span>
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop" alt="Ibrahim Taj">
+            </div>
+            <div class="member-content reveal">
+                <span class="subtitle">The Intellectual Cornerstone</span>
+                <h2>Ibrahim Taj</h2>
+                <div class="achievement-card">
+                    <p>Ibrahim transitioned the family name into the academic and literary spheres. An acclaimed historian and philanthropist, he founded the Taj Cultural Center for World Heritage.</p>
+                    <p>He is the author of several definitive works on economic sociology and has endowed twenty-five university scholarships.</p>
+                    <div class="stat-group">
+                        <div class="stat">
+                            <span class="stat-val">3</span>
+                            <span class="stat-label">Best Sellers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-val">$50M</span>
+                            <span class="stat-label">Education Endowments</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MUSTAFA -->
+    <section id="mustafa" class="member-section">
+        <div class="member-grid">
+            <div class="image-box reveal">
+                <span class="image-label">ARCHITECT</span>
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop" alt="Mustafa Taj">
+            </div>
+            <div class="member-content reveal">
+                <span class="subtitle">The Urban Futurist</span>
+                <h2>Mustafa Taj</h2>
+                <div class="achievement-card">
+                    <p>Mustafa redefined the skyline of international cities. As a lead urban planner, he integrated green technology with brutalist aesthetics to create the "Emerald City" districts.</p>
+                    <p>His work focuses on the synergy between luxury living and environmental preservation, earning him the Pritzker equivalent for sustainable design.</p>
+                    <div class="stat-group">
+                        <div class="stat">
+                            <span class="stat-val">12</span>
+                            <span class="stat-label">Smart Cities Built</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-val">Green</span>
+                            <span class="stat-label">Design Excellence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: JAMILA -->
+    <section id="jamila" class="member-section">
+        <div class="member-grid">
+            <div class="image-box reveal">
+                <span class="image-label">DIRECTOR</span>
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Jamila Taj">
+            </div>
+            <div class="member-content reveal">
+                <span class="subtitle">The Modern Steward</span>
+                <h2>Jamila Taj</h2>
+                <div class="achievement-card">
+                    <p>The current CEO of the Taj Collective, Jamila oversees the synchronization of the family's diverse interests. She has pivoted the brand into a digital-first lifestyle ecosystem.</p>
+                    <p>Recognized as one of the most influential women in global trade, she continues to expand the Taj legacy into the 21st century.</p>
+                    <div class="stat-group">
+                        <div class="stat">
+                            <span class="stat-val">2024</span>
+                            <span class="stat-label">Board President</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-val">1.2M+</span>
+                            <span class="stat-label">Community Members</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <span class="footer-logo">TAJ</span>
+            <p style="font-style: italic; color: var(--gold-light); letter-spacing: 0.1em; font-weight: 300;">Excellence is not an act, but a heritage.</p>
+            <div class="footer-line"></div>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-muted);">The Taj family remains committed to the pursuit of innovation, the preservation of culture, and the advancement of the global community.</p>
+            <div class="copyright">
+                &copy; 2024 Taj Dynasty | Legacy Established 1972
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll interaction for Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for smooth reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
